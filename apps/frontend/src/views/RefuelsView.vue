@@ -33,7 +33,7 @@ const pagination = ref<PaginationState>({
   pageSize: 10,
 });
 
-const sorting = ref<SortingState>([]);
+const sorting = ref<SortingState>([{ id: "date", desc: true }]);
 
 watch([vehicleFilter, dateRangeFilter], () => {
   pagination.value.pageIndex = 0;
