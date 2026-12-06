@@ -1,4 +1,4 @@
-export function omitEmptyFields<T extends Record<string, any>>(
+export function omitEmptyFields<T extends object>(
   obj: T,
 ): Partial<T> {
   return Object.fromEntries(

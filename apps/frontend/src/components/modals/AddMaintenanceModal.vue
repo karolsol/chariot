@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Icon } from "@iconify/vue";
-import { onMounted, type PropType, ref } from "vue";
+import { type PropType, ref } from "vue";
 import MaintenanceForm from "../MaintenanceForm.vue";
 import type { IMaintenance, IVehicle } from "@chariot/shared";
 
@@ -17,7 +17,6 @@ const props = defineProps({
 });
 
 const form = ref<Partial<IMaintenance>>({} as Partial<IMaintenance>);
-const vehicles = ref<IVehicle[]>([]);
 const formRef = ref<InstanceType<typeof MaintenanceForm> | null>(null);
 
 const handleSubmit = async () => {
@@ -32,9 +31,6 @@ const handleClose = () => {
   emits("close");
 };
 
-onMounted(() => {
-  vehicles.value = props.vehicles;
-});
 </script>
 
 <template>
@@ -56,7 +52,7 @@ onMounted(() => {
     <MaintenanceForm
       ref="formRef"
       v-model="form"
-      :vehicles="vehicles"
+      :vehicles="props.vehicles"
     />
   </div>
   <div class="modal-footer">

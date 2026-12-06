@@ -21,7 +21,6 @@ const props = defineProps({
 });
 
 const form = ref<Partial<IRefuel>>({} as Partial<IRefuel>);
-const vehicles = ref<IVehicle[]>([]);
 const editedId = ref<string>("");
 const formRef = ref<InstanceType<typeof RefuelForm> | null>(null);
 
@@ -30,7 +29,8 @@ const handleSubmit = async () => {
     const isValid = await formRef.value.validateForm();
     if (!isValid) return;
   }
-  const { vehicleId, ...rest } = form.value;
+  const rest = { ...form.value };
+  delete rest.vehicleId;
   emits("submit", editedId.value, rest);
 };
 
@@ -39,10 +39,11 @@ const handleClose = () => {
 };
 
 onMounted(() => {
-  const { id, vehicle, date, ...cleanMaintenance } = props.refuel;
-  form.value = { ...cleanMaintenance, date: new Date(date) };
-  editedId.value = id;
-  vehicles.value = props.vehicles;
+  form.value = { ...props.refuel };
+  delete form.value.id;
+  delete form.value.vehicle;
+  form.value.date = new Date(props.refuel.date);
+  editedId.value = props.refuel.id;
 });
 </script>
 
@@ -65,7 +66,7 @@ onMounted(() => {
     <RefuelForm
       ref="formRef"
       v-model="form"
-      :vehicles="vehicles"
+      :vehicles="props.vehicles"
       :is-edit="true"
     />
   </div>

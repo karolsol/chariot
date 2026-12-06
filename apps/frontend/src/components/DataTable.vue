@@ -1,4 +1,4 @@
-<script setup lang="ts" generic="TData extends Record<string, any>">
+<script setup lang="ts" generic="TData extends RowData">
 import { computed } from "vue";
 import { Icon } from "@iconify/vue";
 import {
@@ -11,11 +11,14 @@ import {
   columnFilteringFeature,
   rowPaginationFeature,
   rowSortingFeature,
+  type RowData,
+  type TableFeatures,
 } from "@tanstack/vue-table";
 
 const props = defineProps<{
   data: TData[];
-  columns: ColumnDef<any, TData, any>[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ColumnDef<TableFeatures, TData, any>[];
   isLoading?: boolean;
   isError?: boolean;
   pageCount?: number;
