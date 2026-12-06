@@ -7,6 +7,7 @@ import { type IUser, SignInDto } from "@chariot/shared";
 export const useUserStore = defineStore("user", () => {
   const user = ref<IUser | null>(null);
   const isAuthenticated = ref(false);
+  const hasCheckedAuth = ref(false);
 
   async function fetchInfo(): Promise<void> {
     try {
@@ -18,6 +19,8 @@ export const useUserStore = defineStore("user", () => {
     } catch {
       user.value = null;
       isAuthenticated.value = false;
+    } finally {
+      hasCheckedAuth.value = true;
     }
   }
 
@@ -39,8 +42,16 @@ export const useUserStore = defineStore("user", () => {
     await api.post("/auth/logout");
     user.value = null;
     isAuthenticated.value = false;
+    hasCheckedAuth.value = true;
     await router.push("/login");
   }
 
-  return { user, isAuthenticated, fetchInfo: fetchInfo, login, logout };
+  return {
+    user,
+    isAuthenticated,
+    hasCheckedAuth,
+    fetchInfo,
+    login,
+    logout,
+  };
 });

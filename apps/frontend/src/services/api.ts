@@ -16,9 +16,13 @@ api.interceptors.response.use(
   async (error: AxiosError) => {
     const userStore = useUserStore();
     const originalRequest = error.config as CustomAxiosRequestConfig;
+    const isAuthAction = /\/auth\/(?:login|refresh|logout)(?:[?#]|$)/.test(
+      originalRequest?.url ?? "",
+    );
     if (
       error.response?.status === 401 &&
       originalRequest &&
+      !isAuthAction &&
       !originalRequest._retry
     ) {
       originalRequest._retry = true;
