@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "class-validator": "0.15.1"
+    "class-validator": "catalog:validation"
   },
   "scripts": {
     "build": "tsc",

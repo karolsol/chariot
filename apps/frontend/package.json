@@ -28,7 +28,7 @@
     "@tsconfig/node24": "24.0.5",
     "@types/bootstrap": "5.2.11",
     "@types/jsdom": "28.0.3",
-    "@types/node": "26.6.6",
+    "@types/node": "catalog:typescript",
     "@vitejs/plugin-vue": "6.0.10",
     "@vue/eslint-config-typescript": "14.9.0",
     "@vue/test-utils": "2.4.11",
@@ -37,12 +37,12 @@
     "eslint-plugin-vuejs-accessibility": "2.6.3",
     "jsdom": "30.0.0",
     "npm-run-all2": "9.0.2",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1",
+    "typescript": "catalog:typescript",
+    "typescript-eslint": "catalog:linting",
     "vite": "8.3.5",
     "vite-plugin-pwa": "2.0.0",
     "vite-plugin-vue-devtools": "8.2.1",
-    "vitest": "4.1.11",
+    "vitest": "catalog:testing",
     "vue-tsc": "3.3.13"
   }
 }
