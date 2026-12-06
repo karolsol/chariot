@@ -6,7 +6,7 @@ export function setupGuards(router: Router, pinia: Pinia): void {
   router.beforeEach(async (to) => {
     const userStore = useUserStore(pinia);
 
-    if (!userStore.isAuthenticated) {
+    if (!userStore.hasCheckedAuth) {
       await userStore.fetchInfo();
     }
 

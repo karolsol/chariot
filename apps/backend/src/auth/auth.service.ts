@@ -70,7 +70,11 @@ export class AuthService {
     return this.generateTokens(user);
   }
 
-  async logout(refreshToken: string): Promise<void> {
+  async logout(refreshToken?: string): Promise<void> {
+    if (!refreshToken) {
+      return;
+    }
+
     await this.refreshTokenRepository.delete({ token: refreshToken });
   }
 
