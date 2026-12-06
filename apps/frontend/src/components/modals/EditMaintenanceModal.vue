@@ -21,7 +21,6 @@ const props = defineProps({
 });
 
 const form = ref<Partial<IMaintenance>>({} as Partial<IMaintenance>);
-const vehicles = ref<IVehicle[]>([]);
 const editedId = ref<string>("");
 const formRef = ref<InstanceType<typeof MaintenanceForm> | null>(null);
 
@@ -30,7 +29,8 @@ const handleSubmit = async () => {
     const isValid = await formRef.value.validateForm();
     if (!isValid) return;
   }
-  const { vehicleId, ...rest } = form.value;
+  const rest = { ...form.value };
+  delete rest.vehicleId;
   emits("submit", editedId.value, rest);
 };
 
@@ -39,11 +39,13 @@ const handleClose = () => {
 };
 
 onMounted(() => {
-  const { id, vehicle, userId, user, date, ...cleanMaintenance } =
-    props.maintenance;
-  form.value = { ...cleanMaintenance, date: new Date(date) };
-  editedId.value = id;
-  vehicles.value = props.vehicles;
+  form.value = { ...props.maintenance };
+  delete form.value.id;
+  delete form.value.vehicle;
+  delete form.value.userId;
+  delete form.value.user;
+  form.value.date = new Date(props.maintenance.date);
+  editedId.value = props.maintenance.id;
 });
 </script>
 
@@ -66,7 +68,7 @@ onMounted(() => {
     <MaintenanceForm
       ref="formRef"
       v-model="form"
-      :vehicles="vehicles"
+      :vehicles="props.vehicles"
       :is-edit="true"
     />
   </div>

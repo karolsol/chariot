@@ -106,8 +106,10 @@ const onDelete = (id: string) => {
   });
 };
 
-const features = tableFeatures({});
-const columnHelper = createColumnHelper<typeof features, IRefuel>();
+const columnHelper = createColumnHelper<
+  ReturnType<typeof tableFeatures>,
+  IRefuel
+>();
 
 const columns = [
   columnHelper.accessor((row) => `${row.vehicle.make} ${row.vehicle.model}`, {

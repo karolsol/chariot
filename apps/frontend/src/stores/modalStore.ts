@@ -3,15 +3,15 @@ import { ref, markRaw, type Component } from "vue";
 
 export const useModalStore = defineStore("modal", () => {
   const activeModal = ref<Component | null>(null);
-  const modalProps = ref<Record<string, any>>({});
-  const modalFunctions = ref<Record<string, void>>({});
+  const modalProps = ref<Record<string, unknown>>({});
+  const modalFunctions = ref<Record<string, (...args: never[]) => unknown>>({});
 
-  type modalPayload = {
-    props?: Record<string, any>;
-    functions?: Record<string, any>;
+  type ModalPayload = {
+    props?: Record<string, unknown>;
+    functions?: Record<string, (...args: never[]) => unknown>;
   };
 
-  function open(component: Component, payload: modalPayload): void {
+  function open(component: Component, payload: ModalPayload): void {
     activeModal.value = markRaw(component);
     modalProps.value = payload.props || {};
     modalFunctions.value = payload.functions || {};

@@ -4,6 +4,8 @@ import { onMounted, ref } from "vue";
 import { useUserStore } from "../stores/userStore";
 import { useThemeStore } from "../stores/themeStore";
 
+defineOptions({ name: "AppNavbar" });
+
 const userStore = useUserStore();
 const themeStore = useThemeStore();
 

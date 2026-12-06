@@ -33,10 +33,27 @@ const handleClose = () => {
 };
 
 onMounted(() => {
-  const { id, created_at, updated_at, userId, user, ...cleanVehicle } =
-    props.vehicle;
-  form.value = { ...(cleanVehicle as UpdateVehicleDto) };
-  editedId.value = id;
+  const {
+    vin,
+    registrationNumber,
+    make,
+    model,
+    year,
+    initialMileage,
+    vehicleType,
+    fuelType,
+  } = props.vehicle;
+  form.value = {
+    vin,
+    registrationNumber,
+    make,
+    model,
+    year,
+    initialMileage,
+    vehicleType,
+    fuelType,
+  };
+  editedId.value = props.vehicle.id;
 });
 </script>
 
