@@ -19,7 +19,9 @@ import { RefreshToken } from "./refresh-token.entity";
     TypeOrmModule.forFeature([RefreshToken]),
     JwtModule.register({
       secret: jwtConstants.secret,
-      signOptions: { expiresIn: jwtConstants.expiresIn },
+      signOptions: {
+        expiresIn: jwtConstants.accessTokenExpiresInSeconds,
+      },
     }),
   ],
   controllers: [AuthController],

@@ -88,10 +88,12 @@ export class AuthService {
 
     const refreshTokenValue = this.jwtService.sign(payload, {
       secret: jwtConstants.refreshSecret,
-      expiresIn: jwtConstants.refreshExpiresIn,
+      expiresIn: jwtConstants.refreshTokenExpiresInSeconds,
     });
 
-    const expiresAt = new Date(Date.now() + jwtConstants.refreshExpiresIn);
+    const expiresAt = new Date(
+      Date.now() + jwtConstants.refreshTokenExpiresInSeconds * 1000,
+    );
 
     const refreshTokenEntity = this.refreshTokenRepository.create({
       userId: user.id,

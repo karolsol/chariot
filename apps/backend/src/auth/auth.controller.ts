@@ -33,14 +33,14 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.SECURE === "production",
       sameSite: "strict",
-      maxAge: jwtConstants.expiresIn,
+      maxAge: jwtConstants.accessTokenExpiresInSeconds * 1000,
     });
     res.cookie("refresh_token", refresh_token, {
       httpOnly: true,
       secure: process.env.SECURE === "production",
       sameSite: "strict",
       path: "/api/auth/refresh",
-      maxAge: jwtConstants.refreshExpiresIn,
+      maxAge: jwtConstants.refreshTokenExpiresInSeconds * 1000,
     });
 
     return { message: "Logged in successfully" };
@@ -61,14 +61,14 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: jwtConstants.expiresIn,
+      maxAge: jwtConstants.accessTokenExpiresInSeconds * 1000,
     });
     res.cookie("refresh_token", tokens.refresh_token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/api/auth/refresh",
-      maxAge: jwtConstants.refreshExpiresIn,
+      maxAge: jwtConstants.refreshTokenExpiresInSeconds * 1000,
     });
 
     return { message: "Tokens refreshed" };
