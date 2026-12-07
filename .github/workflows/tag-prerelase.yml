@@ -31,17 +31,18 @@ jobs:
       - name: Generate release notes with commits
         id: generate_notes
         run: |
+          set -o pipefail
           {
             echo "Automated prerelease for tag **${{ github.ref_name }}**."
             echo ""
             if [ -n "$prev_tag" ]; then
               echo "Changes since [$prev_tag](${{ github.server_url }}/${{ github.repository }}/releases/tag/$prev_tag):"
               echo ""
-              git log "$prev_tag"..HEAD --oneline --pretty=format:"- %s" || echo "- No new commits."
+              git log "$prev_tag"..HEAD --no-merges --pretty=format:"- %s" | sort || echo "- No new commits."
             else
               echo "All commits included (first release):"
               echo ""
-              git log --oneline --pretty=format:"- %s"
+              git log --no-merges --pretty=format:"- %s" | sort
             fi
           } > release_body.txt
         shell: bash
