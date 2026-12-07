@@ -6,6 +6,9 @@ services:
     container_name: chariot-backend
     restart: unless-stopped
     init: true
+    # Runs as nonroot on an unprivileged port: no capabilities needed.
+    cap_drop:
+      - ALL
     env_file:
       - .env
     depends_on:
@@ -23,6 +26,14 @@ services:
       dockerfile: docker/Dockerfile.frontend
     container_name: chariot-frontend
     restart: unless-stopped
+    # nginx master starts as root: it needs SETUID/SETGID to drop worker
+    # privileges and CHOWN to hand its temp dirs to the nginx user.
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
     environment:
       BACKEND_HOST: ${BACKEND_HOST}
       BACKEND_PORT: ${BACKEND_PORT}
@@ -43,6 +54,16 @@ services:
     image: postgres:latest
     container_name: chariot-postgres
     restart: unless-stopped
+    # The postgres entrypoint starts as root to fix up the data directory and
+    # then drops to the postgres user; nothing beyond that is needed.
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
     environment:
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
