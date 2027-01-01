@@ -50,7 +50,7 @@
     "@types/cookie-parser": "1.4.10",
     "@types/express": "5.0.6",
     "@types/node": "catalog:typescript",
-    "@types/passport-jwt": "4.0.1",
+    "@types/passport-jwt": "4.0.2",
     "@types/passport-local": "1.0.38",
     "@vitest/coverage-v8": "5.0.1",
     "tsconfig-paths-webpack-plugin": "^4.2.0",
